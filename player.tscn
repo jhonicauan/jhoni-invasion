@@ -1,0 +1,209 @@
+[gd_scene format=3 uid="uid://dtctstvuegioa"]
+
+[ext_resource type="Script" uid="uid://bayx14mw7bpv6" path="res://player.gd" id="1_4flbx"]
+[ext_resource type="Texture2D" uid="uid://bihu4olq33w1b" path="res://HandSprites/Pistolidle.png" id="2_onrkg"]
+[ext_resource type="Texture2D" uid="uid://chepxbxas45cf" path="res://HandSprites/Pistolfire1.png" id="3_sweqy"]
+[ext_resource type="Texture2D" uid="uid://psuhpqil5rby" path="res://HandSprites/Pistolfire2.png" id="4_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://dcj5areu316jx" path="res://HandSprites/Pistolfire3.png" id="5_1jxqw"]
+[ext_resource type="Texture2D" uid="uid://cpsbsr6h30d5f" path="res://cross.png" id="6_2hs0m"]
+[ext_resource type="Texture2D" uid="uid://ch3i06khx8t63" path="res://Jhonis/jhonifacepixel.png" id="7_1jxqw"]
+[ext_resource type="AudioStream" uid="uid://bcb63d6nswqec" path="res://Soms/somtiromocinho.mp3" id="8_dw050"]
+[ext_resource type="AudioStream" uid="uid://b5pgc8bh8ivgq" path="res://Soms/reload.mp3" id="9_b26j0"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sh265"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_i3pqv"]
+atlas = ExtResource("2_onrkg")
+region = Rect2(0, 0, 120, 222)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_hqtel"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_i3pqv")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_1jxqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_onrkg")
+}],
+"loop": false,
+"name": &"reload",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_sweqy")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_2hs0m")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_1jxqw")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_onrkg")
+}],
+"loop": false,
+"name": &"shoot",
+"speed": 5.0
+}]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_dw050"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("7_1jxqw")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 5.0
+}]
+
+[node name="Player" type="CharacterBody3D" unique_id=696231615]
+collision_layer = 2
+script = ExtResource("1_4flbx")
+
+[node name="Colission" type="CollisionShape3D" parent="." unique_id=1588834561]
+transform = Transform3D(0.5, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0)
+shape = SubResource("CapsuleShape3D_sh265")
+debug_color = Color(0, 1, 0.5254902, 0.41960785)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1937900228]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.20316976, 0)
+
+[node name="RayCast3D" type="RayCast3D" parent="Camera3D" unique_id=1962409055]
+target_position = Vector3(0, 0, -8)
+collision_mask = 8
+
+[node name="PlayerUI" type="CanvasLayer" parent="." unique_id=418065036]
+
+[node name="GunBase" type="Control" parent="PlayerUI" unique_id=1374624316]
+layout_mode = 3
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -201.0
+offset_top = 12.0
+offset_right = -201.0
+offset_bottom = 12.0
+grow_horizontal = 0
+grow_vertical = 0
+size_flags_horizontal = 4
+
+[node name="Hand" type="AnimatedSprite2D" parent="PlayerUI/GunBase" unique_id=1215315911]
+position = Vector2(3, -146)
+scale = Vector2(2.1333334, 1.2702702)
+sprite_frames = SubResource("SpriteFrames_hqtel")
+animation = &"reload"
+autoplay = "idle"
+
+[node name="Aim" type="Control" parent="PlayerUI" unique_id=30212430]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="AimIcon" type="Sprite2D" parent="PlayerUI/Aim" unique_id=1455050643]
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("6_2hs0m")
+
+[node name="Face" type="Control" parent="PlayerUI" unique_id=1000259204]
+layout_mode = 3
+anchors_preset = 2
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 35.0
+offset_top = -63.0
+offset_right = 75.0
+offset_bottom = -23.0
+grow_vertical = 0
+
+[node name="JhoniFace" type="AnimatedSprite2D" parent="PlayerUI/Face" unique_id=1182800600]
+position = Vector2(30, -13.000001)
+scale = Vector2(1.9912281, 1.4186991)
+sprite_frames = SubResource("SpriteFrames_dw050")
+animation = &"idle"
+
+[node name="ContagemTiros" type="Control" parent="PlayerUI" unique_id=1304109070]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Contagem" type="Label" parent="PlayerUI/ContagemTiros" unique_id=1026376504]
+layout_mode = 0
+offset_left = 140.0
+offset_top = 588.0
+offset_right = 192.0
+offset_bottom = 611.0
+theme_override_font_sizes/font_size = 48
+text = "3 Tiros"
+
+[node name="ContagemVida" type="Control" parent="PlayerUI" unique_id=1068613219]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Contagem" type="Label" parent="PlayerUI/ContagemVida" unique_id=1133258073]
+layout_mode = 0
+offset_left = 142.0
+offset_top = 533.0
+offset_right = 283.0
+offset_bottom = 600.0
+theme_override_font_sizes/font_size = 48
+text = "5 Vida"
+
+[node name="Morte" type="Control" parent="PlayerUI" unique_id=1378610192]
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Label" type="Label" parent="PlayerUI/Morte" unique_id=1957124643]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -155.0
+offset_top = -34.5
+offset_right = 155.0
+offset_bottom = 34.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 50
+text = "Você morreu"
+
+[node name="SomTiro" type="AudioStreamPlayer3D" parent="." unique_id=851815013]
+stream = ExtResource("8_dw050")
+
+[node name="SomRecarga" type="AudioStreamPlayer3D" parent="." unique_id=1982467409]
+stream = ExtResource("9_b26j0")
